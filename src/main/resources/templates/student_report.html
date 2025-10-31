@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: header}"></head>
+
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1>Student Report</h1>
+            <a th:href="@{/students/{id}/marks/new(id=${student.id})}" class="btn btn-primary">Add New Mark</a>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h3>Student Details</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> <span th:text="${student.firstName + ' ' + student.lastName}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+                <p><strong>Date of Birth:</strong> <span th:text="${student.dateOfBirth}"></span></p>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h3>Marks and Performance</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="mark : ${marks}">
+                            <td th:text="${mark.subject.name}"></td>
+                            <td th:text="${mark.score}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(marks)}">
+                            <td colspan="2" class="text-center">No marks entered for this student.</td>
+                        </tr>
+                    </tbody>
+                    <tfoot th:unless="${#lists.isEmpty(marks)}" class="table-group-divider">
+                         <tr>
+                            <th class="text-end">Overall Average:</th>
+                            <th th:text="${average + '%'}"></th>
+                         </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <a th:href="@{/students}" class="btn btn-secondary mt-3">Back to Student List</a>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

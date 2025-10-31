@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: header}"></head>
+
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container text-center mt-5">
+        <h1>Welcome to the Student Management System</h1>
+        <p class="lead">Select an option from the navigation bar to get started.</p>
+        <div class="mt-4">
+            <a th:href="@{/students}" class="btn btn-primary btn-lg me-2">Manage Students</a>
+            <a th:href="@{/subjects}" class="btn btn-secondary btn-lg">Manage Subjects</a>
+        </div>
+    </div>
+    
+    <div style="position: fixed; bottom: 0; width: 100%;">
+         <footer th:replace="~{fragments :: footer}"></footer>
+    </div>
+   
+</body>
+</html>
